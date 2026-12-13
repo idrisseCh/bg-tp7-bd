@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Ajouter</title>
+</head>
+<body>
+    <h1>Ajouter une personne</h1>
+    <form action="/addPerson" method="POST">
+        Nom: <input type="text" name="valNom" id="form_nom"><br>
+        Prénom: <input type="text" name="valPrenom" id="form_prenom"><br>
+        Points: <input type="number" name="valPoints" id="form_points"><br>
+        <input type="submit" value="Insérer">
+    </form>
+    <a href="/">Retour</a>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Slide 160 : Page JSON -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Données JSON</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container">
+        <h2>Données au format JSON</h2>
+        
+        <!-- Slide 165 : Affichage des données JSON -->
+        <div id="form_container">
+            <p>Ouvrez la console du navigateur (F12 → onglet Console) pour voir les données JSON</p>
+            <p>Les données sont disponibles à l'URL : <a href="/dataJson">/dataJson</a></p>
+            
+            <div style="background-color: #f5f5f5; padding: 10px; margin: 10px 0;">
+                <h4>Données JSON :</h4>
+                <pre id="json-output"></pre>
+            </div>
+        </div>
+        
+        <!-- Slide 170 : Bouton retour -->
+        <div id="container_btn">
+            <a href="/"><button class="btn-consol">Retour</button></a>
+        </div>
+    </div>
+    
+    <script>
+        fetch('/dataJson')
+            .then(response => response.json())
+            .then(data => {
+                console.log("Données JSON reçues :", data);
+                
+                const output = document.getElementById('json-output');
+                output.textContent = JSON.stringify(data, null, 2);
+                
+                console.log("Liste des personnes :", data.persons);
+                console.log("Nombre de lignes :", data.lignes);
+                console.log("Total des points :", data.points);
+            })
+            .catch(error => {
+                console.error('Erreur lors de la récupération des données:', error);
+            });
+    </script>
+</body>
+</html>

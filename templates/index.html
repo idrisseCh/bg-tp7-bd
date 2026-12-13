@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestion des Personnes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="table_container">
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for person in persons %}
+                <tr>
+                    <td class="col_number">{{ person[0] }}</td>
+                    <td class="col_text">{{ person[1] }}</td>
+                    <td class="col_text">{{ person[2] }}</td>
+                    <td class="col_number">{{ person[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        {% set total_points = persons|sum(attribute=3) if persons else 0 %}
+        
+        <div id="container_summary">
+            <div>
+                <p id="p1">{{ persons|length }} ligne(s)</p>
+                <p id="p3">Total point(s)= {{ total_points }}</p>
+            </div>
+        </div>
+        
+        <div id="container_btn">  
+
+            <a href="/dataJson"><button class="btn-consol">Console Tableau</button></a>
+            <a href="/formDelete"><button class="btn-del">Supprimer</button></a>
+            <a href="/formUpdate"><button class="btn-mod">Modifier</button></a>
+            <a href="/formAdd"><button class="btn-add">Ajouter</button></a>
+        </div>
+    </div>
+</body>
+</html>
